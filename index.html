@@ -141,6 +141,7 @@ section{padding-block:96px}
 .case-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose-ink)}
 .case-meta .idx{color:var(--muted);font-variant-numeric:tabular-nums}
 .case h3{font-size:min(48px,12.4cqi)}
+.case h3.long{font-size:min(48px,9.6cqi)}
 .case h3 small{display:block;font:500 15px/1.4 var(--body);text-transform:none;letter-spacing:0;color:var(--muted);margin-top:12px}
 .crr{display:grid;gap:14px;margin:0}
 .crr div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding-top:14px;border-top:1px solid var(--line)}
@@ -186,6 +187,11 @@ section{padding-block:96px}
 .case-visual:hover .vis-ed img:nth-child(1){transform:rotate(-7deg) translate(-8px,-6px)}
 .case-visual:hover .vis-ed img:nth-child(2){transform:rotate(6deg) translate(10px,-4px)}
 .case-visual:hover .vis-ed img{scale:1}
+.vis-adv{position:absolute;inset:0;background:var(--blush);overflow:hidden}
+.vis-adv .scr{position:absolute;left:6%;top:9%;width:72%;height:auto;border-radius:10px;box-shadow:0 18px 40px rgba(28,23,25,.22);transform:rotate(-3deg);transition:transform .8s var(--out)}
+.vis-adv .gift{position:absolute;right:7%;bottom:-6%;width:34%;height:auto;filter:drop-shadow(0 18px 30px rgba(28,23,25,.25));transform:rotate(4deg);transition:transform .8s var(--out)}
+.case-visual:hover .vis-adv .scr{transform:rotate(-5deg) translate(-8px,-6px)}
+.case-visual:hover .vis-adv .gift{transform:rotate(2deg) translateY(-14px)}
 
 /* BRAND LAB */
 .lab{margin-top:96px}
@@ -323,6 +329,7 @@ dialog.drawer[open]{animation:slidein .55s var(--out)}
 .x{font:700 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--ink);background:var(--ink);color:var(--cream);border-radius:999px;padding:11px 15px;cursor:pointer}
 .dr-head{padding:36px var(--gut-r) 28px var(--gut-l);display:grid;gap:14px}
 .dr-head h2{font-size:clamp(36px,6vw,76px)}
+.dr-head h2.long{font-size:clamp(28px,6vw,76px)}
 .dr-head p{color:var(--muted);font-size:17px;max-width:60ch}
 .gal{position:relative}
 .gal-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gut-r) 18px var(--gut-l);scroll-padding-left:var(--gut-l);scrollbar-width:thin}
@@ -460,7 +467,7 @@ dialog.drawer[open]{animation:slidein .55s var(--out)}
     <div class="sec-head">
       <div class="eyebrow" data-t="work-eyebrow">Lavori selezionati</div>
       <h2 data-t="work-title">Progetti che<br>mi <em>raccontano.</em></h2>
-      <p class="sec-intro" data-t="work-intro">Quattro progetti tra customer marketing, UX research e brand. Per ognuno racconto da dove si partiva, di cosa mi sono occupata io e com’è andata.</p>
+      <p class="sec-intro" data-t="work-intro">Cinque progetti tra customer marketing, UX research e brand. Per ognuno racconto da dove si partiva, di cosa mi sono occupata io e com’è andata.</p>
       <div class="filters" role="group" aria-label="Filtra i lavori" id="filters"></div>
     </div>
     <div class="cases" id="cases"></div>
@@ -581,6 +588,15 @@ const FILTERS=[
   {id:'brand',it:'Brand',en:'Brand'}
 ];
 const CASES=[
+  {id:'calendario-avvento',f:['mkt'],org:'MioDottore · Docplanner',kind:{it:'Lavoro',en:'Work'},
+   title:{it:'Calendario dell’Avvento',en:'Advent calendar'},sub:{it:'Campagna di Natale per i medici, costruita con Claude',en:'Christmas campaign for doctors, built with Claude'},
+   ctx:{it:'Per Natale 2026 MioDottore regala ai medici e ai centri medici un calendario online: dal 1 al 24 dicembre si apre una casella al giorno, con un materiale da scaricare come sfondi, consigli per la foto profilo e locandine per gli orari delle feste.',en:'For Christmas 2026 MioDottore gives doctors and medical centres an online advent calendar: from 1 to 24 December a new door opens each day, with something to download, like wallpapers, profile photo tips and holiday-hours posters.'},
+   role:{it:'Ho costruito pagina e regali con Claude in 2 giorni, scrivendo un prompt preciso per ogni pezzo, e ho coordinato i team IT e Design per portarlo online.',en:'I built the page and the gifts with Claude in 2 days, writing a precise prompt for each piece, and coordinated the IT and Design teams to get it live.'},
+   res:{it:'Online su pro.miodottore.it dal 1 dicembre, con 24 regali che si sbloccano un giorno alla volta.',en:'Live on pro.miodottore.it since 1 December, with 24 gifts unlocking one day at a time.'},
+   metrics:[['2',{it:'Giorni di lavoro',en:'Days of work'}],['24',{it:'Regali',en:'Gifts'}]],
+   tags:['Claude','Prompt design','Landing page','IT × Design'],visual:'adv',long:1,
+   link:'https://pro.miodottore.it/calendario-avvento',linkLbl:{it:'Vedi il calendario ↗',en:'See the calendar ↗'},
+   gal:['adv-1','adv-2','adv-3','adv-4']},
   {id:'dp-payments',f:['mkt'],org:'MioDottore · Docplanner',kind:{it:'Lavoro',en:'Work'},
    title:'DP Payments',sub:{it:'Email flow per attivazione e KYC',en:'Activation & KYC email flow'},
    ctx:{it:'Payments è un servizio che il medico deve attivare in autonomia, e l’attivazione passa da una verifica KYC.',en:'Doctors switch Payments on themselves, and activation runs through a KYC identity check.'},
@@ -645,7 +661,7 @@ const UI={
  it:{'nav-home':'Home','nav-lab':'Brand lab','teaser-eyebrow':'Brand lab','teaser-t':'Altre 5 identità di brand, dal moodboard al mockup','lab-eyebrow':'Side projects',nextLbl:'Pagina successiva','nav-work':'Lavori','nav-about':'Chi sono','nav-xp':'Esperienza','nav-contact':'Contatti','nav-cta':'Scrivimi',
   'hero-eyebrow':'Customer Marketing · Funnel · Brand · Roma','hero-lead':'Disegno <b>funnel ed email</b> che fanno il loro lavoro, e mi piace che siano anche belli da guardare.',
   'hero-cta1':'Guarda i lavori','hero-cta2':'Contattami','fact-now':'Oggi: <b>Customer Marketing Specialist</b> @ MioDottore','fact-open':'Aperta a nuove opportunità',
-  'work-eyebrow':'Lavori selezionati','work-title':'Progetti che<br>mi <em>raccontano.</em>','work-intro':'Quattro progetti tra customer marketing, UX research e brand. Per ognuno racconto da dove si partiva, di cosa mi sono occupata io e com’è andata.',
+  'work-eyebrow':'Lavori selezionati','work-title':'Progetti che<br>mi <em>raccontano.</em>','work-intro':'Cinque progetti tra customer marketing, UX research e brand. Per ognuno racconto da dove si partiva, di cosa mi sono occupata io e com’è andata.',
   'lab-title':'Brand<br><em>lab.</em>','lab-intro':'Nel tempo libero studio design. Mi invento un brief e costruisco l’identità completa, dal moodboard al mockup.',
   'wr-eyebrow':'Scrittura','wr-title':'Articoli su brand e rebranding','wr-intro':'Pubblicati su Spremute Digitali Magazine.','a1':'Tipologie di rebranding','a2':'I migliori e i peggiori rebranding','a3':'Diversity &amp; inclusion in azienda','a4':'Come scegliere il nome di un brand',
   'about-eyebrow':'Chi sono','about-title':'Data<br>meets<br><em>aesthetic.</em>',
@@ -657,7 +673,7 @@ const UI={
  en:{'nav-home':'Home','nav-lab':'Brand lab','teaser-eyebrow':'Brand lab','teaser-t':'5 more brand identities, from moodboard to mockup','lab-eyebrow':'Side projects',nextLbl:'Next page','nav-work':'Work','nav-about':'About','nav-xp':'Experience','nav-contact':'Contact','nav-cta':'Get in touch',
   'hero-eyebrow':'Customer Marketing · Funnels · Brand · Rome','hero-lead':'I design <b>funnels and emails</b> that do their job, and I like them to look good too.',
   'hero-cta1':'See my work','hero-cta2':'Contact me','fact-now':'Now: <b>Customer Marketing Specialist</b> @ MioDottore','fact-open':'Open to new opportunities',
-  'work-eyebrow':'Selected work','work-title':'Work that<br>tells my <em>story.</em>','work-intro':'Four projects across customer marketing, UX research and brand. For each one I explain where we started, what I worked on and how it went.',
+  'work-eyebrow':'Selected work','work-title':'Work that<br>tells my <em>story.</em>','work-intro':'Five projects across customer marketing, UX research and brand. For each one I explain where we started, what I worked on and how it went.',
   'lab-title':'Brand<br><em>lab.</em>','lab-intro':'In my spare time I study design. I make up a brief and build the whole identity, from moodboard to mockup.',
   'wr-eyebrow':'Writing','wr-title':'Articles on brands and rebranding','wr-intro':'Published in Spremute Digitali Magazine (Italian).','a1':'Types of rebranding','a2':'The best and worst rebrands','a3':'Diversity &amp; inclusion at work','a4':'How to name a brand',
   'about-eyebrow':'About','about-title':'Data<br>meets<br><em>aesthetic.</em>',
@@ -678,15 +694,16 @@ function visual(c){
     <div class="big">${c.metrics.map(m=>`<div><b data-count="${m[0]}">${m[0]}</b><span>${esc(t(m[1]))}</span></div>`).join('')}</div></div>`;
   if(c.visual==='nino') return `<img src="img/nino.webp" alt="Logo dell’app NINO" loading="lazy">`;
   if(c.visual==='rz') return `<div class="vis-rz"><div class="grid"></div><img src="img/rizoma.webp" alt="Logo Rizoma"><div class="wf"><i></i><i></i><i></i></div></div>`;
+  if(c.visual==='adv') return `<div class="vis-adv"><img class="scr" src="img/adv-1.webp" alt="" loading="lazy"><img class="gift" src="img/adv-gift.webp" alt="" loading="lazy"></div>`;
   if(c.visual==='ed') return `<div class="vis-ed"><img src="img/ed-1.webp" alt="" loading="lazy"><img src="img/ed-5.webp" alt="" loading="lazy"><img src="img/ed-3.webp" alt="" loading="lazy"></div>`;
 }
 function renderCases(){
   document.getElementById('cases').innerHTML=CASES.map((c,i)=>`
   <article class="case rv" data-f="${c.f.join(' ')}" id="row-${c.id}">
-    <button class="case-visual" type="button" data-open="case-${c.id}" aria-label="${esc(u('open'))}: ${esc(c.title)}">${visual(c)}<span class="open-tag">${esc(u('open'))} <span>→</span></span></button>
+    <button class="case-visual" type="button" data-open="case-${c.id}" aria-label="${esc(u('open'))}: ${esc(t(c.title))}">${visual(c)}<span class="open-tag">${esc(u('open'))} <span>→</span></span></button>
     <div class="case-body">
       <div class="case-meta"><span class="idx">${String(i+1).padStart(2,'0')} / ${String(CASES.length).padStart(2,'0')}</span><span>${esc(t(c.org))}</span><span>${esc(t(c.kind))}</span></div>
-      <h3>${esc(c.title)}<small>${esc(t(c.sub))}</small></h3>
+      <h3${c.long?' class="long"':''}>${esc(t(c.title))}<small>${esc(t(c.sub))}</small></h3>
       <dl class="crr">
         <div><dt>${u('context')}</dt><dd>${esc(t(c.ctx))}</dd></div>
         <div><dt>${u('role')}</dt><dd>${esc(t(c.role))}</dd></div>
@@ -694,7 +711,7 @@ function renderCases(){
       </dl>
       ${c.metrics.length&&c.visual!=='dp'?`<div class="metrics">${c.metrics.map(m=>`<div class="metric"><b>${esc(m[0])}</b><span>${esc(t(m[1]))}</span></div>`).join('')}</div>`:''}
       <ul class="tags">${c.tags.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-      <div class="case-actions"><button class="btn ghost" type="button" data-open="case-${c.id}">${esc(u('open'))} <span class="arr">→</span></button>${c.link?`<a class="textlink" href="${c.link}" target="_blank" rel="noopener">${esc(u('visit'))}</a>`:''}</div>
+      <div class="case-actions"><button class="btn ghost" type="button" data-open="case-${c.id}">${esc(u('open'))} <span class="arr">→</span></button>${c.link?`<a class="textlink" href="${c.link}" target="_blank" rel="noopener">${esc(c.linkLbl?t(c.linkLbl):u('visit'))}</a>`:''}</div>
     </div>
   </article>`).join('');
 }
@@ -748,15 +765,15 @@ function openDrawer(key){
     const c=CASES.find(x=>'case-'+x.id===key); if(!c) return false;
     const gal=c.gal;
     html=`<div class="dr-top"><div class="case-meta"><span>${esc(t(c.org))}</span><span>${esc(t(c.kind))}</span></div><button class="x" type="button" data-close>${u('close')} ✕</button></div>
-    <div class="dr-head"><h2 id="dr-title">${esc(c.title)}</h2><p>${esc(t(c.sub))}</p></div>
-    ${gal.length?gallery(gal,c.title):(c.visual==='rz'?`<div style="padding:0 var(--gut-r) 0 var(--gut-l)"><div class="case-visual" style="cursor:default;aspect-ratio:21/9">${visual(c)}</div></div><div class="dr-empty" style="margin-top:14px">${u('noimg')}</div>`:'')}
+    <div class="dr-head"><h2 id="dr-title"${c.long?' class="long"':''}>${esc(t(c.title))}</h2><p>${esc(t(c.sub))}</p></div>
+    ${gal.length?gallery(gal,t(c.title)):(c.visual==='rz'?`<div style="padding:0 var(--gut-r) 0 var(--gut-l)"><div class="case-visual" style="cursor:default;aspect-ratio:21/9">${visual(c)}</div></div><div class="dr-empty" style="margin-top:14px">${u('noimg')}</div>`:'')}
     <div class="dr-body"><dl class="crr">
       <div><dt>${u('context')}</dt><dd>${esc(t(c.ctx))}</dd></div>
       <div><dt>${u('role')}</dt><dd>${esc(t(c.role))}</dd></div>
       <div><dt>${u('result')}</dt><dd>${esc(t(c.res))}</dd></div></dl>
       <div class="side">${c.metrics.length?`<div class="metrics">${c.metrics.map(m=>`<div class="metric"><b>${esc(m[0])}</b><span>${esc(t(m[1]))}</span></div>`).join('')}</div>`:''}
       <div><h4>${u('tools')}</h4><ul class="tags">${c.tags.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-      ${c.link?`<a class="textlink" href="${c.link}" target="_blank" rel="noopener">${esc(u('visit'))}</a>`:''}</div></div>`;
+      ${c.link?`<a class="textlink" href="${c.link}" target="_blank" rel="noopener">${esc(c.linkLbl?t(c.linkLbl):u('visit'))}</a>`:''}</div></div>`;
   } else if(key.startsWith('brand-')){
     const b=BRANDS.find(x=>'brand-'+x.id===key); if(!b) return false;
     html=`<div class="dr-top"><div class="case-meta"><span>Brand lab</span><span>${esc(t(b.type))}</span></div><button class="x" type="button" data-close>${u('close')} ✕</button></div>
