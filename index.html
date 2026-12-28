@@ -152,6 +152,8 @@ section{padding-block:96px}
 .metric{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px 12px;min-width:120px;flex:1}
 .metric b{display:block;font:900 clamp(28px,3vw,38px)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .metric span{font-size:12px;font-weight:600;color:var(--muted)}
+.metrics:has(.metric:nth-child(4)) .metric{min-width:100px;padding:14px 14px 12px}
+.metrics:has(.metric:nth-child(4)) .metric b{font-size:clamp(24px,2.3vw,32px)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
 .tags li{font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--blush);color:var(--ink)}
 .case-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -637,10 +639,10 @@ const CASES=[
   {id:'calendario-avvento',f:['mkt'],org:'MioDottore · Docplanner',kind:{it:'Lavoro',en:'Work'},
    title:{it:'Calendario dell’Avvento',en:'Advent calendar'},sub:{it:'Campagna di customer engagement per Natale, prototipata con Claude',en:'Christmas customer engagement campaign, prototyped with Claude'},
    ctx:{it:'Per Natale 2026 MioDottore regala ai medici e ai centri medici un calendario online: dal 1 al 24 dicembre si apre una casella al giorno, con un materiale da scaricare come sfondi, consigli per la foto profilo e locandine per gli orari delle feste.',en:'For Christmas 2026 MioDottore gives doctors and medical centres an online advent calendar: from 1 to 24 December a new door opens each day, with something to download, like wallpapers, profile photo tips and holiday-hours posters.'},
-   role:{it:'Ho ideato la campagna e la pagina così com’è e ho pensato i regali come materiali utili per lo studio. Ho costruito il prototipo con Claude in 2 giorni, con un prompt preciso per ogni parte, poi ho coordinato il team Design, che l’ha rifinito secondo le linee guida del brand e ha disegnato le illustrazioni delle caselle, e il team IT per la messa online.',en:'I came up with the campaign and the page as it is, and planned the gifts as practical materials for the practice. I built the prototype with Claude in 2 days, with a precise prompt for each part, then coordinated the Design team, who refined it to the brand guidelines and drew the door illustrations, and the IT team to get it live.'},
-   res:{it:'Online su pro.miodottore.it dal 1 dicembre, con 24 regali che si sbloccano un giorno alla volta.',en:'Live on pro.miodottore.it since 1 December, with 24 gifts unlocking one day at a time.'},
-   metrics:[['2',{it:'Giorni per il prototipo',en:'Days to prototype'}],['24',{it:'Regali',en:'Gifts'}]],
-   tags:['Campaign concept','Customer engagement','Claude','Prompt design','IT × Design'],visual:'adv',long:1,
+   role:{it:'Ho ideato la campagna e la pagina così com’è e ho pensato i regali come materiali utili per lo studio. Ho costruito il prototipo con Claude in 2 giorni, con un prompt preciso per ogni parte, poi ho coordinato il team Design, che l’ha rifinito secondo le linee guida del brand e ha disegnato le illustrazioni delle caselle, e il team IT per la messa online. Ho curato anche il flusso email di reminder: una mail a settimana, molto essenziale, con un solo obiettivo, far aprire la casella del giorno.',en:'I came up with the campaign and the page as it is, and planned the gifts as practical materials for the practice. I built the prototype with Claude in 2 days, with a precise prompt for each part, then coordinated the Design team, who refined it to the brand guidelines and drew the door illustrations, and the IT team to get it live. I also ran the reminder email flow: one email a week, kept very short, with a single goal, getting doctors to open that day’s door.'},
+   res:{it:'Online su pro.miodottore.it dal 1 dicembre, con 24 regali che si sbloccano un giorno alla volta. Le mail di reminder hanno chiuso con una media del 22% di open rate e del 5% di click rate.',en:'Live on pro.miodottore.it since 1 December, with 24 gifts unlocking one day at a time. The reminder emails averaged a 22% open rate and a 5% click rate.'},
+   metrics:[['2',{it:'Giorni per il prototipo',en:'Days to prototype'}],['24',{it:'Regali',en:'Gifts'}],['22%',{it:'Open rate medio',en:'Avg. open rate'}],['5%',{it:'Click rate medio',en:'Avg. click rate'}]],
+   tags:['Campaign concept','Customer engagement','Email flow','Claude','Prompt design','IT × Design'],visual:'adv',long:1,
    link:'https://pro.miodottore.it/calendario-avvento',linkLbl:{it:'Vedi il calendario ↗',en:'See the calendar ↗'},
    gal:['adv-1','adv-2','adv-3','adv-4']},
   {id:'dp-payments',f:['mkt'],org:'MioDottore · Docplanner',kind:{it:'Lavoro',en:'Work'},
