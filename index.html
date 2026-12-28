@@ -346,6 +346,51 @@ dialog.drawer[open]{animation:slidein .55s var(--out)}
 .dr-empty{margin:0 var(--gut-r) 0 var(--gut-l);border:1.5px dashed var(--line);border-radius:16px;padding:22px;color:var(--muted);font-size:14px}
 @media(max-width:760px){.dr-body{grid-template-columns:1fr}}
 
+/* ENDOGENESI: before/after grid, process, portrait gallery, reel */
+.vis-en{position:absolute;inset:0;background:var(--blush);display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:7% 8% 0;align-items:start}
+.vis-en figure{margin:0;display:grid;gap:10px;transition:transform .8s var(--out)}
+.vis-en img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px;box-shadow:0 18px 40px rgba(28,23,25,.2)}
+.vis-en figcaption{order:-1;font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.vis-en .b img{filter:saturate(.4);opacity:.85}
+.case-visual .vis-en img{transition:none}.case-visual:hover .vis-en img{transform:none}
+.case-visual:hover .vis-en .a{transform:translateY(-10px) rotate(1.5deg)}
+.dr-sec{padding:44px var(--gut-r) 0 var(--gut-l)}
+.dr-sec>header{display:grid;gap:10px;margin-bottom:22px;max-width:62ch}
+.dr-sec h3{font-size:clamp(22px,3vw,34px)}
+.dr-sec>header p{color:var(--muted)}
+.dr-sec .gal-track,.dr-sec .gal-ui{padding-left:0;padding-right:0}
+.cmp{position:relative;width:min(100%,520px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--paper);border:1px solid var(--line);--p:50%;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;user-select:none;-webkit-user-drag:none}
+.cmp .cmp-b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .cmp-h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--cream);pointer-events:none}
+.cmp .cmp-h::after{content:"↔";position:absolute;top:50%;left:50%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:16px;box-shadow:0 6px 18px rgba(28,23,25,.3)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible~.cmp-h::after{outline:2px solid var(--rose-ink);outline-offset:3px}
+.cmp .tag{position:absolute;top:14px;font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;background:var(--paper);padding:8px 11px;border-radius:999px;pointer-events:none}
+.cmp .tag.l{left:14px}.cmp .tag.r{right:14px;background:var(--ink);color:var(--cream)}
+.cmp-wrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:40px;align-items:end}
+.cmp-wrap ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.cmp-wrap li{border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.cmp-wrap li b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-ink);margin-bottom:4px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:st}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start;counter-increment:st}
+.steps li::before{content:"0" counter(st);font:900 13px/1 var(--display);color:var(--rose-ink)}
+.steps b{font-size:15px}.steps span{font-size:14px;color:var(--muted);line-height:1.5}
+.gal.port .gal-track figure{flex-basis:min(68%,360px)}
+.gal.port .gal-track img{max-height:none}
+.strip{margin:0 0 26px}
+.strip figcaption{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:10px}
+.strip figcaption span{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.strip-track{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--paper);scrollbar-width:thin}
+.strip-track img{height:min(52vh,420px);width:auto;max-width:none}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:14px}
+.vids figure{margin:0;display:grid;gap:10px}
+.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--paper);display:block}
+.vids figcaption{font-size:13px;font-weight:600}.vids small{color:var(--rose-ink)}
+@media(max-width:600px){.vids{grid-template-columns:repeat(3,64vw);overflow-x:auto;padding-bottom:12px;scrollbar-width:thin}}
+@media(max-width:860px){.cmp-wrap{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
 /* VIEWS (pages) */
 .view{animation:viewin .6s var(--out)}
 @keyframes viewin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -467,7 +512,7 @@ dialog.drawer[open]{animation:slidein .55s var(--out)}
     <div class="sec-head">
       <div class="eyebrow" data-t="work-eyebrow">Lavori selezionati</div>
       <h2 data-t="work-title">Progetti che<br>mi <em>raccontano.</em></h2>
-      <p class="sec-intro" data-t="work-intro">Cinque progetti tra customer marketing, UX research e brand. Per ognuno racconto da dove si partiva, di cosa mi sono occupata io e com’è andata.</p>
+      <p class="sec-intro" data-t="work-intro">Sei progetti tra customer marketing, social, UX research e brand. Per ognuno racconto da dove si partiva, di cosa mi sono occupata io e com’è andata.</p>
       <div class="filters" role="group" aria-label="Filtra i lavori" id="filters"></div>
     </div>
     <div class="cases" id="cases"></div>
@@ -585,7 +630,8 @@ const FILTERS=[
   {id:'all',it:'Tutti',en:'All'},
   {id:'mkt',it:'Marketing & CRM',en:'Marketing & CRM'},
   {id:'ux',it:'UX research',en:'UX research'},
-  {id:'brand',it:'Brand',en:'Brand'}
+  {id:'brand',it:'Brand',en:'Brand'},
+  {id:'social',it:'Social & motion',en:'Social & motion'}
 ];
 const CASES=[
   {id:'calendario-avvento',f:['mkt'],org:'MioDottore · Docplanner',kind:{it:'Lavoro',en:'Work'},
@@ -604,6 +650,17 @@ const CASES=[
    res:{it:'Metà di chi è entrato nel flusso ha completato il KYC.',en:'Half of the people who entered the flow completed KYC.'},
    metrics:[['30%',{it:'Open rate',en:'Open rate'}],['8%',{it:'CTR',en:'CTR'}],['50%',{it:'KYC completati',en:'KYC completion'}]],
    tags:['HubSpot','Miro','Email automation','Funnel design'],visual:'dp',gal:['dp-flow']},
+  {id:'endogenesi',f:['mkt','brand','social'],org:'Endogenesi',kind:{it:'Freelance',en:'Freelance'},
+   title:'Endogenesi',sub:{it:'Piano di contenuti e format Instagram per una community sull’endometriosi',en:'Content plan and Instagram formats for an endometriosis community'},
+   ctx:{it:'Endogenesi è una community per chi convive con l’endometriosi, con contenuti divulgativi, una pianificazione alimentare in app e un evento annuale. Il brand book c’era già, ma non c’erano ancora dei format che lo portassero nei post di tutti i giorni.',en:'Endogenesi is a community for people living with endometriosis, with educational content, an in-app meal plan and a yearly event. The brand book was already there, but there were no formats yet to carry it into everyday posts.'},
+   role:{it:'Partendo dal brand book ho costruito un format per ogni rubrica del piano editoriale. Ho disegnato post e caroselli, animato le stories e montato i reel, con template in Affinity da riusare ogni mese.',en:'Starting from the brand book, I built a format for each series in the content plan. I designed posts and carousels, animated the stories and edited the reels, with Affinity templates to reuse every month.'},
+   res:{it:'Un piano di novembre da 13 contenuti costruiti con lo stesso sistema, e una griglia in cui ogni rubrica si riconosce dalla copertina.',en:'A November plan of 13 pieces built on the same system, and a grid where you can tell each series from its cover.'},
+   metrics:[['13',{it:'Contenuti nel piano di novembre',en:'Pieces in the November plan'}],['3',{it:'Caroselli seamless',en:'Seamless carousels'}]],
+   tags:['Content plan','Social media','Carousel','Motion','Reel editing','Affinity'],visual:'en',long:1,
+   compare:{before:'en-grid-before',after:'en-grid-after'},
+   cars:[{k:'en-car-sibo',n:9,t:{it:'Endometriosi e SIBO',en:'Endometriosis and SIBO'}},{k:'en-car-adeno',n:8,t:{it:'Adenomiosi',en:'Adenomyosis'}},{k:'en-car-verdure',n:6,t:{it:'Le verdure di novembre',en:'November vegetables'}}],
+   gal:['en-p1','en-p2','en-p3','en-p4'],
+   vids:[{k:'en-reel',t:{it:'Reel · Metti in pausa',en:'Reel · Tap to pause'},a:1},{k:'en-story',t:{it:'Story animata · Pianificazione',en:'Animated story · Meal plan'}},{k:'en-lancio',t:{it:'Story · Lancio app',en:'Story · App launch'}}]},
   {id:'nino',f:['ux'],org:'Google.org Impact Challenge · Seedble',kind:{it:'Lavoro',en:'Work'},
    title:'NINO',sub:{it:'App di alfabetizzazione digitale',en:'Digital literacy app'},
    ctx:{it:'Un’app per insegnare il digitale agli adulti over 50, finanziata dalla Google.org Impact Challenge: Tech for Social Good.',en:'An app teaching digital skills to adults over 50, funded by the Google.org Impact Challenge: Tech for Social Good.'},
@@ -658,10 +715,18 @@ const EDU=[
 const MQ={it:['Customer marketing','HubSpot & CRM','Funnel design','UX research','Brand identity','Lead generation'],en:['Customer marketing','HubSpot & CRM','Funnel design','UX research','Brand identity','Lead generation']};
 
 const UI={
- it:{'nav-home':'Home','nav-lab':'Brand lab','teaser-eyebrow':'Brand lab','teaser-t':'Altre 5 identità di brand, dal moodboard al mockup','lab-eyebrow':'Side projects',nextLbl:'Pagina successiva','nav-work':'Lavori','nav-about':'Chi sono','nav-xp':'Esperienza','nav-contact':'Contatti','nav-cta':'Scrivimi',
+ it:{
+  enGrid:'La griglia, prima e dopo',enGridP:'Trascina il cursore. Prima: gli ultimi 9 post pubblicati prima del mio arrivo. Dopo: i primi 9 del mio piano di novembre.',before:'Prima',after:'Dopo',cmpLbl:'Confronto prima e dopo',
+  enGridL:[['Palette','Solo i colori del brand book: lampone, salvia e crema, alternati per dare ritmo alla griglia.'],['Tipografia','Una sola famiglia di caratteri per titoli e testi.'],['Format','Ogni rubrica ha una forma sua (citazione, “Endometriosi in 1 minuto”, carosello divulgativo): capisci il tema prima di leggere.']],
+  enProc:'Dal brand book al feed',enProcP:'Il brand book definiva colori, logo e tono. Il mio lavoro è stato trasformarli in contenuti di tutti i giorni.',
+  enSteps:[['Brand book','Ho tenuto le regole utili ai social: palette, gerarchie tipografiche, uso del logo, tono di voce.'],['Format','Ho dato a ogni rubrica del piano editoriale un layout riconoscibile: copertina, pagine interne, chiusura.'],['Template','Template in Affinity per post, caroselli seamless e stories, pronti da riusare.'],['Motion','Stories animate e reel montati in verticale, con titoli e musica.']],
+  enCar:'Caroselli seamless',enCarP:'Ogni carosello è una tavola unica tagliata in slide: le illustrazioni attraversano il taglio e invitano a scorrere. Qui li vedi interi, come li ho disegnati.',
+  enPosts:'Post singoli',enPostsP:'Il format citazione in più varianti di colore, per alternare chiaro e scuro nella griglia.',
+  enMotion:'Reel e stories',enMotionP:'Montaggio, titoli animati e motion sul formato verticale. I video con ♪ hanno l’audio: usa i controlli per attivarlo.',
+  'nav-home':'Home','nav-lab':'Brand lab','teaser-eyebrow':'Brand lab','teaser-t':'Altre 5 identità di brand, dal moodboard al mockup','lab-eyebrow':'Side projects',nextLbl:'Pagina successiva','nav-work':'Lavori','nav-about':'Chi sono','nav-xp':'Esperienza','nav-contact':'Contatti','nav-cta':'Scrivimi',
   'hero-eyebrow':'Customer Marketing · Funnel · Brand · Roma','hero-lead':'Disegno <b>funnel ed email</b> che fanno il loro lavoro, e mi piace che siano anche belli da guardare.',
   'hero-cta1':'Guarda i lavori','hero-cta2':'Contattami','fact-now':'Oggi: <b>Customer Marketing Specialist</b> @ MioDottore','fact-open':'Aperta a nuove opportunità',
-  'work-eyebrow':'Lavori selezionati','work-title':'Progetti che<br>mi <em>raccontano.</em>','work-intro':'Cinque progetti tra customer marketing, UX research e brand. Per ognuno racconto da dove si partiva, di cosa mi sono occupata io e com’è andata.',
+  'work-eyebrow':'Lavori selezionati','work-title':'Progetti che<br>mi <em>raccontano.</em>','work-intro':'Sei progetti tra customer marketing, social, UX research e brand. Per ognuno racconto da dove si partiva, di cosa mi sono occupata io e com’è andata.',
   'lab-title':'Brand<br><em>lab.</em>','lab-intro':'Nel tempo libero studio design. Mi invento un brief e costruisco l’identità completa, dal moodboard al mockup.',
   'wr-eyebrow':'Scrittura','wr-title':'Articoli su brand e rebranding','wr-intro':'Pubblicati su Spremute Digitali Magazine.','a1':'Tipologie di rebranding','a2':'I migliori e i peggiori rebranding','a3':'Diversity &amp; inclusion in azienda','a4':'Come scegliere il nome di un brand',
   'about-eyebrow':'Chi sono','about-title':'Data<br>meets<br><em>aesthetic.</em>',
@@ -670,10 +735,18 @@ const UI={
   'c-eyebrow':'Contatti','c-title':'Let’s<br>work<br><em>together.</em>','c-copy':'Scrivimi per un progetto, una collaborazione o anche solo per parlare di marketing e brand. Sto cercando un posto dove i dati e la creatività abbiano lo stesso peso.',
   'c-copybtn':'Copia email','c-copied':'Copiata','c-loc':'Base','foot':'Fatto a Roma','music-title':'Tre canzoni per conoscermi','track1':'Brano 1','track2':'Brano 2','track3':'Brano 3',
   open:'Apri il progetto',context:'Contesto',role:'Il mio ruolo',result:'Risultato',close:'Chiudi',tools:'Strumenti',visit:'Vedi su Instagram ↗',slides:'tavole',boards:'Tavole',noimg:'Le tavole di questo progetto arriveranno presto.',now:'ORA',read:'Leggi ↗'},
- en:{'nav-home':'Home','nav-lab':'Brand lab','teaser-eyebrow':'Brand lab','teaser-t':'5 more brand identities, from moodboard to mockup','lab-eyebrow':'Side projects',nextLbl:'Next page','nav-work':'Work','nav-about':'About','nav-xp':'Experience','nav-contact':'Contact','nav-cta':'Get in touch',
+ en:{
+  enGrid:'The grid, before and after',enGridP:'Drag the slider. Before: the last 9 posts published before I joined. After: the first 9 from my November plan.',before:'Before',after:'After',cmpLbl:'Before and after comparison',
+  enGridL:[['Palette','Only brand book colours: raspberry, sage and cream, alternated to give the grid a rhythm.'],['Type','One type family for headlines and copy.'],['Formats','Each series has its own shape (quote, “Endometriosis in 1 minute”, explainer carousel): you get the topic before you read.']],
+  enProc:'From brand book to feed',enProcP:'The brand book set colours, logo and tone. My job was turning them into everyday content.',
+  enSteps:[['Brand book','I kept the rules that matter for social: palette, type hierarchy, logo use, tone of voice.'],['Formats','I gave each editorial series a recognisable layout: cover, inside pages, closing slide.'],['Templates','Affinity templates for posts, seamless carousels and stories, ready to reuse.'],['Motion','Animated stories and reels edited for vertical, with titles and music.']],
+  enCar:'Seamless carousels',enCarP:'Each carousel is one artwork cut into slides: illustrations cross the cut and invite a swipe. Here you see them whole, the way I designed them.',
+  enPosts:'Single posts',enPostsP:'The quote format in several colourways, to alternate light and dark across the grid.',
+  enMotion:'Reels and stories',enMotionP:'Editing, animated titles and motion for vertical video. Videos marked ♪ have sound: use the controls to turn it on.',
+  'nav-home':'Home','nav-lab':'Brand lab','teaser-eyebrow':'Brand lab','teaser-t':'5 more brand identities, from moodboard to mockup','lab-eyebrow':'Side projects',nextLbl:'Next page','nav-work':'Work','nav-about':'About','nav-xp':'Experience','nav-contact':'Contact','nav-cta':'Get in touch',
   'hero-eyebrow':'Customer Marketing · Funnels · Brand · Rome','hero-lead':'I design <b>funnels and emails</b> that do their job, and I like them to look good too.',
   'hero-cta1':'See my work','hero-cta2':'Contact me','fact-now':'Now: <b>Customer Marketing Specialist</b> @ MioDottore','fact-open':'Open to new opportunities',
-  'work-eyebrow':'Selected work','work-title':'Work that<br>tells my <em>story.</em>','work-intro':'Five projects across customer marketing, UX research and brand. For each one I explain where we started, what I worked on and how it went.',
+  'work-eyebrow':'Selected work','work-title':'Work that<br>tells my <em>story.</em>','work-intro':'Six projects across customer marketing, social, UX research and brand. For each one I explain where we started, what I worked on and how it went.',
   'lab-title':'Brand<br><em>lab.</em>','lab-intro':'In my spare time I study design. I make up a brief and build the whole identity, from moodboard to mockup.',
   'wr-eyebrow':'Writing','wr-title':'Articles on brands and rebranding','wr-intro':'Published in Spremute Digitali Magazine (Italian).','a1':'Types of rebranding','a2':'The best and worst rebrands','a3':'Diversity &amp; inclusion at work','a4':'How to name a brand',
   'about-eyebrow':'About','about-title':'Data<br>meets<br><em>aesthetic.</em>',
@@ -695,6 +768,7 @@ function visual(c){
   if(c.visual==='nino') return `<img src="img/nino.webp" alt="Logo dell’app NINO" loading="lazy">`;
   if(c.visual==='rz') return `<div class="vis-rz"><div class="grid"></div><img src="img/rizoma.webp" alt="Logo Rizoma"><div class="wf"><i></i><i></i><i></i></div></div>`;
   if(c.visual==='adv') return `<div class="vis-adv"><img class="scr" src="img/adv-1.webp" alt="" loading="lazy"><img class="gift" src="img/adv-gift.webp" alt="" loading="lazy"></div>`;
+  if(c.visual==='en') return `<div class="vis-en"><figure class="b"><img src="img/${c.compare.before}.webp" alt="" loading="lazy"><figcaption>${u('before')}</figcaption></figure><figure class="a"><img src="img/${c.compare.after}.webp" alt="" loading="lazy"><figcaption>${u('after')}</figcaption></figure></div>`;
   if(c.visual==='ed') return `<div class="vis-ed"><img src="img/ed-1.webp" alt="" loading="lazy"><img src="img/ed-5.webp" alt="" loading="lazy"><img src="img/ed-3.webp" alt="" loading="lazy"></div>`;
 }
 function renderCases(){
@@ -766,7 +840,7 @@ function openDrawer(key){
     const gal=c.gal;
     html=`<div class="dr-top"><div class="case-meta"><span>${esc(t(c.org))}</span><span>${esc(t(c.kind))}</span></div><button class="x" type="button" data-close>${u('close')} ✕</button></div>
     <div class="dr-head"><h2 id="dr-title"${c.long?' class="long"':''}>${esc(t(c.title))}</h2><p>${esc(t(c.sub))}</p></div>
-    ${gal.length?gallery(gal,t(c.title)):(c.visual==='rz'?`<div style="padding:0 var(--gut-r) 0 var(--gut-l)"><div class="case-visual" style="cursor:default;aspect-ratio:21/9">${visual(c)}</div></div><div class="dr-empty" style="margin-top:14px">${u('noimg')}</div>`:'')}
+    ${c.compare?socialSections(c):gal.length?gallery(gal,t(c.title)):(c.visual==='rz'?`<div style="padding:0 var(--gut-r) 0 var(--gut-l)"><div class="case-visual" style="cursor:default;aspect-ratio:21/9">${visual(c)}</div></div><div class="dr-empty" style="margin-top:14px">${u('noimg')}</div>`:'')}
     <div class="dr-body"><dl class="crr">
       <div><dt>${u('context')}</dt><dd>${esc(t(c.ctx))}</dd></div>
       <div><dt>${u('role')}</dt><dd>${esc(t(c.role))}</dd></div>
@@ -785,11 +859,31 @@ function openDrawer(key){
   document.getElementById('dr-inner').scrollTop=0;
   if(!dlg.open){lastFocus=document.activeElement;dlg.showModal();}
   document.body.style.overflow='hidden';
-  wireGallery();
+  wireGallery(); wireCompare();
   return true;
 }
-function gallery(list,title){
-  return `<div class="gal"><div class="gal-track" id="gal" tabindex="0" aria-label="${esc(u('boards'))}">${list.map((k,i)=>`<figure class="${list.length===1?'solo':''}"><img src="img/${k}.webp" alt="${esc(title)}, ${i+1}/${list.length}" loading="${i<2?'eager':'lazy'}"></figure>`).join('')}</div>
+function socialSections(c){
+  const L=u('enGridL'),S=u('enSteps');
+  const H=(n,k)=>`<header><div class="eyebrow bare">0${n}</div><h3>${u(k)}</h3>${u(k+'P')?`<p>${u(k+'P')}</p>`:''}</header>`;
+  return `<section class="dr-sec">${H(1,'enGrid')}
+    <div class="cmp-wrap"><div class="cmp" id="cmp"><img src="img/${c.compare.after}.webp" alt="${esc(t(c.title))}: ${u('after')}"><div class="cmp-b"><img src="img/${c.compare.before}.webp" alt="${esc(t(c.title))}: ${u('before')}"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="${esc(u('cmpLbl'))}"><i class="cmp-h"></i><span class="tag l">${u('before')}</span><span class="tag r">${u('after')}</span></div>
+      <ul>${L.map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join('')}</ul></div></section>
+  <section class="dr-sec">${H(2,'enProc')}<ol class="steps">${S.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ol></section>
+  <section class="dr-sec">${H(3,'enCar')}${c.cars.map(x=>`<figure class="strip"><figcaption><b>${esc(t(x.t))}</b><span>${x.n} slide</span></figcaption><div class="strip-track" tabindex="0" aria-label="${esc(t(x.t))}, ${x.n} slide"><img src="img/${x.k}.webp" alt="${esc(t(x.t))}: ${x.n} slide affiancate" loading="lazy" style="aspect-ratio:${x.n*4}/5"></div></figure>`).join('')}</section>
+  <section class="dr-sec">${H(4,'enPosts')}${gallery(c.gal,t(c.title),'port')}</section>
+  <section class="dr-sec">${H(5,'enMotion')}<div class="vids">${c.vids.map(v=>`<figure><video src="img/${v.k}.mp4" poster="img/${v.k}-poster.webp" muted loop playsinline preload="none" controls></video><figcaption>${esc(t(v.t))}${v.a?` <small>♪</small>`:''}</figcaption></figure>`).join('')}</div></section>`;
+}
+function wireCompare(){
+  const el=document.getElementById('cmp'); if(!el) return;
+  const r=el.querySelector('input'); const set=()=>el.style.setProperty('--p',r.value+'%');
+  r.addEventListener('input',set); set();
+  if(reduce||!('IntersectionObserver' in window)) return;
+  const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{root:document.getElementById('dr-inner'),threshold:.6});
+  document.querySelectorAll('.vids video').forEach(v=>vo.observe(v));
+}
+function gallery(list,title,cls){
+  return `<div class="gal${cls?' '+cls:''}"><div class="gal-track" id="gal" tabindex="0" aria-label="${esc(u('boards'))}">${list.map((k,i)=>`<figure class="${list.length===1?'solo':''}"><img src="img/${k}.webp" alt="${esc(title)}, ${i+1}/${list.length}" loading="${i<2?'eager':'lazy'}"></figure>`).join('')}</div>
   ${list.length>1?`<div class="gal-ui"><button type="button" data-g="-1" aria-label="Precedente">←</button><button type="button" data-g="1" aria-label="Successiva">→</button><output id="gal-n">1 / ${list.length}</output></div>`:''}</div>`;
 }
 function wireGallery(){
